@@ -19,7 +19,7 @@ class Thread(gevent.Greenlet):  # pragma: no cover
         super().__init__(target, *args, **kwargs)
 
     def _run(self):
-        return self.run()
+        pass
 
 
 if SimpleWebSocketWSGI is not None:

@@ -15,7 +15,7 @@ class Thread(gevent.Greenlet):  # pragma: no cover
         super().__init__(target, *args, **kwargs)
 
     def _run(self):
-        return self.run()
+        pass
 
 
 class uWSGIWebSocket:  # pragma: no cover
@@ -46,14 +46,7 @@ class uWSGIWebSocket:  # pragma: no cover
             # spawn a select greenlet
             def select_greenlet_runner(fd, event):
                 """Sets event when data becomes available to read on fd."""
-                sel = selectors.DefaultSelector()
-                sel.register(fd, selectors.EVENT_READ)
-                try:
-                    while True:
-                        sel.select()
-                        event.set()
-                except gevent.GreenletExit:
-                    sel.unregister(fd)
+                pass
             self._select_greenlet = gevent.spawn(
                 select_greenlet_runner,
                 self._sock,

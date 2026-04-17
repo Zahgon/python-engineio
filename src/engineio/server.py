@@ -115,8 +115,7 @@ class Server(base_server.BaseServer):
         ``save_session()`` is called, or when the ``session`` context manager
         is used.
         """
-        socket = self._get_socket(sid)
-        return socket.session
+        pass
 
     def save_session(self, sid, session):
         """Store the user session for a client.
@@ -124,8 +123,7 @@ class Server(base_server.BaseServer):
         :param sid: The session id of the client.
         :param session: The session dictionary.
         """
-        socket = self._get_socket(sid)
-        socket.session = session
+        pass
 
     def session(self, sid):
         """Return the user session for a client with context manager syntax.
@@ -149,20 +147,7 @@ class Server(base_server.BaseServer):
                 with eio.session(sid) as session:
                     print('received message from ', session['username'])
         """
-        class _session_context_manager:
-            def __init__(self, server, sid):
-                self.server = server
-                self.sid = sid
-                self.session = None
-
-            def __enter__(self):
-                self.session = self.server.get_session(sid)
-                return self.session
-
-            def __exit__(self, *args):
-                self.server.save_session(sid, self.session)
-
-        return _session_context_manager(self, sid)
+        pass
 
     def disconnect(self, sid=None):
         """Disconnect a client.
@@ -344,11 +329,7 @@ class Server(base_server.BaseServer):
         This method stops background activity initiated by the Socket.IO
         server. It must be called before shutting down the web server.
         """
-        self.logger.info('Socket.IO is shutting down')
-        if self.service_task_event:  # pragma: no cover
-            self.service_task_event.set()
-            self.service_task_handle.join()
-            self.service_task_handle = None
+        pass
 
     def start_background_task(self, target, *args, **kwargs):
         """Start a background task using the appropriate async model.
@@ -471,34 +452,4 @@ class Server(base_server.BaseServer):
 
     def _service_task(self):  # pragma: no cover
         """Monitor connected clients and clean up those that time out."""
-        self.service_task_event = self.create_event()
-        while not self.service_task_event.is_set():
-            if len(self.sockets) == 0:
-                # nothing to do
-                if self.service_task_event.wait(timeout=self.ping_timeout):
-                    break
-                continue
-
-            # go through the entire client list in a ping interval cycle
-            sleep_interval = float(self.ping_timeout) / len(self.sockets)
-
-            try:
-                # iterate over the current clients
-                for s in self.sockets.copy().values():
-                    if s.closed:
-                        try:
-                            del self.sockets[s.sid]
-                        except KeyError:
-                            # the socket could have also been removed by
-                            # the _get_socket() method from another thread
-                            pass
-                    elif not s.closing:
-                        s.check_ping_timeout()
-                    if self.service_task_event.wait(timeout=sleep_interval):
-                        raise KeyboardInterrupt()
-            except (SystemExit, KeyboardInterrupt):
-                self.logger.info('service task canceled')
-                break
-            except:
-                # an unexpected exception has occurred, log it and continue
-                self.logger.exception('service task exception')
+        pass

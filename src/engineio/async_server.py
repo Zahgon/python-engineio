@@ -83,15 +83,14 @@ class AsyncServer(base_server.BaseServer):
                    given as keyword arguments will be silently ignored.
     """
     def is_asyncio_based(self):
-        return True
+        pass
 
     def async_modes(self):
-        return ['aiohttp', 'sanic', 'tornado', 'asgi']
+        pass
 
     def attach(self, app, engineio_path='engine.io'):
         """Attach the Engine.IO server to an application."""
-        engineio_path = engineio_path.strip('/')
-        self._async['create_route'](app, self, f'/{engineio_path}/')
+        pass
 
     async def send(self, sid, data):
         """Send a message to a client.
@@ -130,8 +129,7 @@ class AsyncServer(base_server.BaseServer):
         dictionary are not guaranteed to be preserved. If you want to modify
         the user session, use the ``session`` context manager instead.
         """
-        socket = self._get_socket(sid)
-        return socket.session
+        pass
 
     async def save_session(self, sid, session):
         """Store the user session for a client.
@@ -139,8 +137,7 @@ class AsyncServer(base_server.BaseServer):
         :param sid: The session id of the client.
         :param session: The session dictionary.
         """
-        socket = self._get_socket(sid)
-        socket.session = session
+        pass
 
     def session(self, sid):
         """Return the user session for a client with context manager syntax.
@@ -164,20 +161,7 @@ class AsyncServer(base_server.BaseServer):
                 async with eio.session(sid) as session:
                     print('received message from ', session['username'])
         """
-        class _session_context_manager:
-            def __init__(self, server, sid):
-                self.server = server
-                self.sid = sid
-                self.session = None
-
-            async def __aenter__(self):
-                self.session = await self.server.get_session(sid)
-                return self.session
-
-            async def __aexit__(self, *args):
-                await self.server.save_session(sid, self.session)
-
-        return _session_context_manager(self, sid)
+        pass
 
     async def disconnect(self, sid=None):
         """Disconnect a client.
@@ -363,11 +347,7 @@ class AsyncServer(base_server.BaseServer):
         This method stops background activity initiated by the Socket.IO
         server. It must be called before shutting down the web server.
         """
-        self.logger.info('Socket.IO is shutting down')
-        if self.service_task_event:  # pragma: no cover
-            self.service_task_event.set()
-            await self.service_task_handle
-            self.service_task_handle = None
+        pass
 
     def start_background_task(self, target, *args, **kwargs):
         """Start a background task using the appropriate async model.
@@ -404,7 +384,7 @@ class AsyncServer(base_server.BaseServer):
         async mode. For asyncio based async modes, this returns an instance of
         ``asyncio.Queue``.
         """
-        return asyncio.Queue(*args, **kwargs)
+        pass
 
     def get_queue_empty_exception(self):
         """Return the queue empty exception for the appropriate async model.
@@ -424,7 +404,7 @@ class AsyncServer(base_server.BaseServer):
         selected async mode. For asyncio based async modes, this returns
         an instance of ``asyncio.Event``.
         """
-        return asyncio.Event(*args, **kwargs)
+        pass
 
     async def _make_response(self, response_dict, environ):
         cors_headers = self._cors_headers(environ)
@@ -562,52 +542,4 @@ class AsyncServer(base_server.BaseServer):
 
     async def _service_task(self):  # pragma: no cover
         """Monitor connected clients and clean up those that time out."""
-        loop = asyncio.get_running_loop()
-        self.service_task_event = self.create_event()
-        while not self.service_task_event.is_set():
-            if len(self.sockets) == 0:
-                # nothing to do
-                try:
-                    await asyncio.wait_for(self.service_task_event.wait(),
-                                           timeout=self.ping_timeout)
-                    break
-                except asyncio.TimeoutError:
-                    continue
-
-            # go through the entire client list in a ping interval cycle
-            sleep_interval = self.ping_timeout / len(self.sockets)
-
-            try:
-                # iterate over the current clients
-                for s in self.sockets.copy().values():
-                    if s.closed:
-                        try:
-                            del self.sockets[s.sid]
-                        except KeyError:
-                            # the socket could have also been removed by
-                            # the _get_socket() method from another thread
-                            pass
-                    elif not s.closing:
-                        await s.check_ping_timeout()
-                    try:
-                        await asyncio.wait_for(self.service_task_event.wait(),
-                                               timeout=sleep_interval)
-                        raise KeyboardInterrupt()
-                    except asyncio.TimeoutError:
-                        continue
-            except (
-                SystemExit,
-                KeyboardInterrupt,
-                asyncio.CancelledError,
-                GeneratorExit,
-            ):
-                self.logger.info('service task canceled')
-                break
-            except:
-                if loop.is_closed():
-                    self.logger.info('event loop is closed, exiting service '
-                                     'task')
-                    break
-
-                # an unexpected exception has occurred, log it and continue
-                self.logger.exception('service task exception')
+        pass

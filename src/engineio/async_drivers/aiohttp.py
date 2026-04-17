@@ -11,10 +11,7 @@ def create_route(app, engineio_server, engineio_endpoint):
     Note that both GET and POST requests must be hooked up on the engine.io
     endpoint.
     """
-    app.router.add_get(engineio_endpoint, engineio_server.handle_request)
-    app.router.add_post(engineio_endpoint, engineio_server.handle_request)
-    app.router.add_route('OPTIONS', engineio_endpoint,
-                         engineio_server.handle_request)
+    pass
 
 
 def translate_request(request):

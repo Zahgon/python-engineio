@@ -5,9 +5,7 @@ from json import loads as original_loads
 
 
 def _safe_int(s):
-    if len(s) > 100:
-        raise ValueError('Integer is too large')
-    return int(s)
+    pass
 
 
 def loads(*args, **kwargs):

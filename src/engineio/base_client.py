@@ -14,14 +14,7 @@ def signal_handler(sig, frame):
 
     Disconnect all active clients and then invoke the original signal handler.
     """
-    for client in connected_clients[:]:
-        if not client.is_asyncio_based():
-            client.disconnect()
-    if callable(original_signal_handler):
-        return original_signal_handler(sig, frame)
-    else:  # pragma: no cover
-        # Handle case where no original SIGINT handler was present.
-        return signal.default_int_handler(sig, frame)
+    pass
 
 
 original_signal_handler = None
@@ -84,7 +77,7 @@ class BaseClient:
         self.request_timeout = request_timeout
 
     def is_asyncio_based(self):
-        return False
+        pass
 
     def on(self, event, handler=None):
         """Register an event handler.
@@ -108,16 +101,7 @@ class BaseClient:
                 eio.send('response')
             eio.on('message', message_handler)
         """
-        if event not in self.event_names:
-            raise ValueError('Invalid event')
-
-        def set_handler(handler):
-            self.handlers[event] = handler
-            return handler
-
-        if handler is None:
-            return set_handler
-        set_handler(handler)
+        pass
 
     def transport(self):
         """Return the name of the transport currently in use.
@@ -133,30 +117,11 @@ class BaseClient:
 
     def _get_engineio_url(self, url, engineio_path, transport):
         """Generate the Engine.IO connection URL."""
-        engineio_path = engineio_path.strip('/')
-        parsed_url = urllib.parse.urlparse(url)
-
-        if transport == 'polling':
-            scheme = 'http'
-        elif transport == 'websocket':
-            scheme = 'ws'
-        else:  # pragma: no cover
-            raise ValueError('invalid transport')
-        if parsed_url.scheme in ['https', 'wss']:
-            scheme += 's'
-
-        return ('{scheme}://{netloc}/{path}/?{query}'
-                '{sep}transport={transport}&EIO=4').format(
-                    scheme=scheme, netloc=parsed_url.netloc,
-                    path=engineio_path, query=parsed_url.query,
-                    sep='&' if parsed_url.query else '',
-                    transport=transport)
+        pass
 
     def _get_url_timestamp(self):
         """Generate the Engine.IO query string timestamp."""
-        if not self.timestamp_requests:
-            return ''
-        return '&t=' + str(time.time())
+        pass
 
     def create_queue(self, *args, **kwargs):  # pragma: no cover
         """Create a queue object."""

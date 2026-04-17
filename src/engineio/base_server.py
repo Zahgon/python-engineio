@@ -112,10 +112,10 @@ class BaseServer:
         self.logger.info('Server initialized for %s.', self.async_mode)
 
     def is_asyncio_based(self):
-        return False
+        pass
 
     def async_modes(self):
-        return ['eventlet', 'gevent_uwsgi', 'gevent', 'threading']
+        pass
 
     def on(self, event, handler=None):
         """Register an event handler.
@@ -148,16 +148,7 @@ class BaseServer:
         payload as a second argument. The ``'disconnect'`` handler does not
         take a second argument.
         """
-        if event not in self.event_names:
-            raise ValueError('Invalid event')
-
-        def set_handler(handler):
-            self.handlers[event] = handler
-            return handler
-
-        if handler is None:
-            return set_handler
-        set_handler(handler)
+        pass
 
     def transport(self, sid):
         """Return the name of the transport used by the client.
@@ -176,7 +167,7 @@ class BaseServer:
         without having to worry about using the correct call for the selected
         async mode.
         """
-        return self._async['queue'](*args, **kwargs)
+        pass
 
     def get_queue_empty_exception(self):
         """Return the queue empty exception for the appropriate async model.
@@ -194,7 +185,7 @@ class BaseServer:
         event without having to worry about using the correct call for the
         selected async mode.
         """
-        return self._async['event'](*args, **kwargs)
+        pass
 
     def generate_id(self):
         """Generate a unique session id."""
@@ -338,14 +329,11 @@ class BaseServer:
 
     def _gzip(self, response):
         """Apply gzip compression to a response."""
-        bytesio = io.BytesIO()
-        with gzip.GzipFile(fileobj=bytesio, mode='w') as gz:
-            gz.write(response)
-        return bytesio.getvalue()
+        pass
 
     def _deflate(self, response):
         """Apply deflate compression to a response."""
-        return zlib.compress(response)
+        pass
 
     def _log_error_once(self, message, message_key):
         """Log message with logging.ERROR level the first time, then log

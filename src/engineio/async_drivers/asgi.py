@@ -78,60 +78,17 @@ class ASGIApp:
 
     async def serve_static_file(self, static_file, receive,
                                 send):  # pragma: no cover
-        event = await receive()
-        if event['type'] == 'http.request':
-            with open(static_file['filename'], 'rb') as f:
-                payload = f.read()
-            await send({'type': 'http.response.start',
-                        'status': 200,
-                        'headers': [(b'Content-Type', static_file[
-                            'content_type'].encode('utf-8'))]})
-            await send({'type': 'http.response.body',
-                        'body': payload})
+        pass
 
     async def lifespan(self, scope, receive, send):
-        if self.other_asgi_app is not None and self.on_startup is None and \
-                self.on_shutdown is None:
-            # let the other ASGI app handle lifespan events
-            await self.other_asgi_app(scope, receive, send)
-            return
-
-        while True:
-            event = await receive()
-            if event['type'] == 'lifespan.startup':
-                if self.on_startup:
-                    try:
-                        await self.on_startup() \
-                            if inspect.iscoroutinefunction(self.on_startup) \
-                            else self.on_startup()
-                    except:
-                        await send({'type': 'lifespan.startup.failed'})
-                        return
-                await send({'type': 'lifespan.startup.complete'})
-            elif event['type'] == 'lifespan.shutdown':
-                if self.on_shutdown:
-                    try:
-                        await self.on_shutdown() \
-                            if inspect.iscoroutinefunction(self.on_shutdown) \
-                            else self.on_shutdown()
-                    except:
-                        await send({'type': 'lifespan.shutdown.failed'})
-                        return
-                await send({'type': 'lifespan.shutdown.complete'})
-                return
+        pass
 
     async def not_found(self, receive, send):
         """Return a 404 Not Found error to the client."""
-        await send({'type': 'http.response.start',
-                    'status': 404,
-                    'headers': [(b'Content-Type', b'text/plain')]})
-        await send({'type': 'http.response.body',
-                    'body': b'Not Found'})
+        pass
 
     def _ensure_trailing_slash(self, path):
-        if not path.endswith('/'):
-            path += '/'
-        return path
+        pass
 
 
 async def translate_request(scope, receive, send):

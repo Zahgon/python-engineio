@@ -9,56 +9,7 @@ import tornado.websocket
 
 
 def get_tornado_handler(engineio_server):
-    class Handler(tornado.websocket.WebSocketHandler):  # pragma: no cover
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, **kwargs)
-            if isinstance(engineio_server.cors_allowed_origins, str):
-                if engineio_server.cors_allowed_origins == '*':
-                    self.allowed_origins = None
-                else:
-                    self.allowed_origins = [
-                        engineio_server.cors_allowed_origins]
-            else:
-                self.allowed_origins = engineio_server.cors_allowed_origins
-            self.receive_queue = asyncio.Queue()
-
-        async def get(self, *args, **kwargs):
-            if self.request.headers.get('Upgrade', '').lower() == 'websocket':
-                ret = super().get(*args, **kwargs)
-                if inspect.iscoroutine(ret):
-                    await ret
-            else:
-                await engineio_server.handle_request(self)
-
-        async def open(self, *args, **kwargs):
-            # this is the handler for the websocket request
-            asyncio.ensure_future(engineio_server.handle_request(self))
-
-        async def post(self, *args, **kwargs):
-            await engineio_server.handle_request(self)
-
-        async def options(self, *args, **kwargs):
-            await engineio_server.handle_request(self)
-
-        async def on_message(self, message):
-            await self.receive_queue.put(message)
-
-        async def get_next_message(self):
-            return await self.receive_queue.get()
-
-        def on_close(self):
-            self.receive_queue.put_nowait(None)
-
-        def check_origin(self, origin):
-            if self.allowed_origins is None or origin in self.allowed_origins:
-                return True
-            return super().check_origin(origin)
-
-        def get_compression_options(self):
-            # enable compression
-            return {}
-
-    return Handler
+    pass
 
 
 def translate_request(handler):

@@ -55,7 +55,7 @@ class WSGIApp:
                     self.socket = socket
 
                 def get_socket(self):
-                    return self.socket
+                    pass
 
             environ['eventlet.input'] = Input(environ['gunicorn.socket'])
         path = environ['PATH_INFO']
@@ -75,8 +75,7 @@ class WSGIApp:
         return self.not_found(start_response)
 
     def not_found(self, start_response):
-        start_response("404 Not Found", [('Content-Type', 'text/plain')])
-        return [b'Not Found']
+        pass
 
 
 class Middleware(WSGIApp):

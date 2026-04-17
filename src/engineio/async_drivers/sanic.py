@@ -19,13 +19,7 @@ def create_route(app, engineio_server, engineio_endpoint):  # pragma: no cover
     Note that both GET and POST requests must be hooked up on the engine.io
     endpoint.
     """
-    app.add_route(engineio_server.handle_request, engineio_endpoint,
-                  methods=['GET', 'POST', 'OPTIONS'])
-    try:
-        app.enable_websocket()
-    except AttributeError:
-        # ignore, this version does not support websocket
-        pass
+    pass
 
 
 def translate_request(request):  # pragma: no cover
